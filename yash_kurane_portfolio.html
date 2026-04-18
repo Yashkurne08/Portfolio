@@ -1,0 +1,662 @@
+
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  :root {
+    --nf-red: #e50914;
+    --nf-dark: #141414;
+    --nf-card: #1a1a2e;
+    --nf-surface: #1f1f3a;
+    --nf-border: rgba(255,255,255,0.08);
+    --nf-text: #e5e5e5;
+    --nf-muted: #b3b3b3;
+    --nf-accent: #e50914;
+    --nf-gold: #f5c518;
+    --radius: 8px;
+    --font: 'Segoe UI', system-ui, sans-serif;
+  }
+  body { background: var(--nf-dark); color: var(--nf-text); font-family: var(--font); }
+  .portfolio { min-height: 100vh; background: #0a0a0f; }
+
+  /* NAV */
+  .nav { 
+    position: sticky; top: 0; z-index: 100;
+    background: linear-gradient(180deg, rgba(10,10,15,0.98) 0%, rgba(10,10,15,0.85) 100%);
+    backdrop-filter: blur(12px);
+    border-bottom: 0.5px solid var(--nf-border);
+    padding: 0 2rem;
+    display: flex; align-items: center; justify-content: space-between;
+    height: 60px;
+  }
+  .nav-logo { 
+    font-size: 20px; font-weight: 700; color: var(--nf-red); 
+    letter-spacing: -0.5px; 
+  }
+  .nav-links { display: flex; gap: 1.5rem; align-items: center; }
+  .nav-links a {
+    color: var(--nf-muted); font-size: 13px; text-decoration: none;
+    padding: 6px 0; cursor: pointer; transition: color 0.2s;
+    border-bottom: 2px solid transparent;
+  }
+  .nav-links a:hover, .nav-links a.active { color: #fff; border-bottom-color: var(--nf-red); }
+  .chat-btn {
+    background: var(--nf-red); color: #fff; border: none;
+    padding: 7px 14px; border-radius: 4px; font-size: 12px; font-weight: 600;
+    cursor: pointer; letter-spacing: 0.3px; transition: opacity 0.2s;
+  }
+  .chat-btn:hover { opacity: 0.85; }
+
+  /* HERO */
+  .hero {
+    position: relative; height: 480px;
+    background: linear-gradient(135deg, #0d0d1a 0%, #1a0a2e 40%, #0a0d1a 100%);
+    display: flex; align-items: flex-end; overflow: hidden;
+  }
+  .hero-bg {
+    position: absolute; inset: 0;
+    background: 
+      radial-gradient(ellipse 60% 70% at 70% 30%, rgba(229,9,20,0.15) 0%, transparent 60%),
+      radial-gradient(ellipse 40% 60% at 20% 80%, rgba(88,28,135,0.2) 0%, transparent 50%);
+  }
+  .hero-grid {
+    position: absolute; inset: 0; opacity: 0.04;
+    background-image: linear-gradient(rgba(255,255,255,0.3) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(255,255,255,0.3) 1px, transparent 1px);
+    background-size: 40px 40px;
+  }
+  .hero-content { position: relative; z-index: 2; padding: 2.5rem 2.5rem; max-width: 620px; }
+  .hero-tag {
+    display: inline-flex; align-items: center; gap: 6px;
+    background: rgba(229,9,20,0.15); border: 0.5px solid rgba(229,9,20,0.4);
+    color: #ff6b6b; padding: 4px 10px; border-radius: 100px;
+    font-size: 11px; font-weight: 600; letter-spacing: 0.5px;
+    text-transform: uppercase; margin-bottom: 14px;
+  }
+  .hero-name { font-size: 42px; font-weight: 700; line-height: 1.1; color: #fff; margin-bottom: 8px; }
+  .hero-title { font-size: 16px; color: var(--nf-red); font-weight: 500; margin-bottom: 12px; }
+  .hero-desc { font-size: 14px; color: var(--nf-muted); line-height: 1.6; max-width: 480px; margin-bottom: 20px; }
+  .hero-actions { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; }
+  .btn-primary {
+    background: #fff; color: #000; border: none;
+    padding: 9px 20px; border-radius: 4px; font-size: 13px; font-weight: 700;
+    cursor: pointer; display: flex; align-items: center; gap: 6px;
+    transition: opacity 0.2s;
+  }
+  .btn-primary:hover { opacity: 0.85; }
+  .btn-secondary {
+    background: rgba(255,255,255,0.12); color: #fff;
+    border: 0.5px solid rgba(255,255,255,0.25);
+    padding: 9px 20px; border-radius: 4px; font-size: 13px; font-weight: 600;
+    cursor: pointer; transition: background 0.2s;
+  }
+  .btn-secondary:hover { background: rgba(255,255,255,0.2); }
+  .hero-stats { 
+    display: flex; gap: 1.5rem; margin-top: 18px;
+  }
+  .stat-item { text-align: left; }
+  .stat-num { font-size: 22px; font-weight: 700; color: var(--nf-red); }
+  .stat-label { font-size: 11px; color: var(--nf-muted); margin-top: 2px; }
+  .hero-badge {
+    position: absolute; right: 2.5rem; top: 50%; transform: translateY(-50%);
+    z-index: 2; text-align: center;
+  }
+  .avatar-ring {
+    width: 140px; height: 140px; border-radius: 50%;
+    border: 3px solid var(--nf-red);
+    background: linear-gradient(135deg, #1a1a3e, #2d1b4e);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 48px; font-weight: 700; color: #fff;
+    box-shadow: 0 0 40px rgba(229,9,20,0.3);
+  }
+
+  /* SECTIONS */
+  .section { padding: 2rem 2rem 1rem; }
+  .section-header { display: flex; align-items: center; gap: 10px; margin-bottom: 1.2rem; }
+  .section-label {
+    font-size: 14px; font-weight: 600; color: #fff;
+    letter-spacing: 0.3px;
+  }
+  .section-bar { flex: 1; height: 0.5px; background: var(--nf-border); }
+  .section-count { font-size: 11px; color: var(--nf-muted); }
+
+  /* SKILL PILLS */
+  .skills-grid { display: flex; flex-wrap: wrap; gap: 8px; }
+  .skill-pill {
+    padding: 6px 14px; border-radius: 100px;
+    font-size: 12px; font-weight: 500; border: 0.5px solid;
+    white-space: nowrap;
+  }
+  .pill-lang { background: rgba(229,9,20,0.1); border-color: rgba(229,9,20,0.3); color: #ff6b6b; }
+  .pill-tech { background: rgba(88,28,135,0.15); border-color: rgba(139,92,246,0.3); color: #c084fc; }
+  .pill-tool { background: rgba(20,83,45,0.2); border-color: rgba(34,197,94,0.3); color: #4ade80; }
+  .pill-other { background: rgba(30,58,138,0.2); border-color: rgba(59,130,246,0.3); color: #60a5fa; }
+
+  /* PROJECT CARDS - horizontal scroll */
+  .cards-row { display: flex; gap: 16px; overflow-x: auto; padding-bottom: 12px; }
+  .cards-row::-webkit-scrollbar { height: 3px; }
+  .cards-row::-webkit-scrollbar-track { background: transparent; }
+  .cards-row::-webkit-scrollbar-thumb { background: var(--nf-red); border-radius: 2px; }
+  .project-card {
+    flex: 0 0 260px; background: var(--nf-card);
+    border: 0.5px solid var(--nf-border); border-radius: 10px;
+    overflow: hidden; transition: transform 0.2s, border-color 0.2s;
+    cursor: pointer;
+  }
+  .project-card:hover { transform: translateY(-4px); border-color: rgba(229,9,20,0.4); }
+  .card-thumb {
+    height: 130px; display: flex; align-items: center; justify-content: center;
+    font-size: 36px; position: relative; overflow: hidden;
+  }
+  .thumb-1 { background: linear-gradient(135deg, #1a0a2e, #2d1b4e); }
+  .thumb-2 { background: linear-gradient(135deg, #0a1a2e, #1b2d4e); }
+  .thumb-3 { background: linear-gradient(135deg, #0a2e1a, #1b4e2d); }
+  .card-badge {
+    position: absolute; top: 8px; right: 8px;
+    background: rgba(229,9,20,0.9); color: #fff;
+    font-size: 10px; font-weight: 700; padding: 3px 8px; border-radius: 3px;
+    letter-spacing: 0.5px;
+  }
+  .card-body { padding: 14px; }
+  .card-title { font-size: 14px; font-weight: 600; color: #fff; margin-bottom: 6px; }
+  .card-desc { font-size: 12px; color: var(--nf-muted); line-height: 1.5; margin-bottom: 10px; }
+  .card-tags { display: flex; gap: 5px; flex-wrap: wrap; }
+  .card-tag {
+    font-size: 10px; padding: 3px 8px; border-radius: 3px;
+    background: rgba(255,255,255,0.07); color: var(--nf-muted);
+  }
+
+  /* EXPERIENCE TIMELINE */
+  .timeline { display: flex; flex-direction: column; gap: 0; }
+  .timeline-item { display: flex; gap: 1rem; padding: 1rem 0; position: relative; }
+  .timeline-item:not(:last-child)::after {
+    content: ''; position: absolute; left: 19px; top: 48px;
+    width: 1px; height: calc(100% - 16px);
+    background: var(--nf-border);
+  }
+  .timeline-dot {
+    width: 38px; height: 38px; border-radius: 50%; flex-shrink: 0;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 14px; border: 0.5px solid;
+  }
+  .dot-intern { background: rgba(229,9,20,0.15); border-color: rgba(229,9,20,0.4); color: var(--nf-red); }
+  .dot-web { background: rgba(139,92,246,0.15); border-color: rgba(139,92,246,0.4); color: #c084fc; }
+  .dot-edu { background: rgba(34,197,94,0.1); border-color: rgba(34,197,94,0.3); color: #4ade80; }
+  .timeline-info { flex: 1; }
+  .timeline-role { font-size: 14px; font-weight: 600; color: #fff; }
+  .timeline-company { font-size: 12px; color: var(--nf-red); margin-bottom: 4px; }
+  .timeline-period {
+    display: inline-block; font-size: 11px; color: var(--nf-muted);
+    background: rgba(255,255,255,0.06); padding: 2px 8px;
+    border-radius: 3px; margin-bottom: 6px;
+  }
+  .timeline-desc { font-size: 12px; color: var(--nf-muted); line-height: 1.5; }
+
+  /* ACHIEVEMENTS */
+  .achieve-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 10px; }
+  .achieve-card {
+    background: var(--nf-card); border: 0.5px solid var(--nf-border);
+    border-radius: 8px; padding: 14px;
+    display: flex; align-items: flex-start; gap: 10px;
+  }
+  .achieve-icon { font-size: 18px; flex-shrink: 0; margin-top: 1px; }
+  .achieve-text { font-size: 12px; color: var(--nf-muted); line-height: 1.4; }
+  .achieve-text strong { color: #fff; display: block; font-size: 13px; margin-bottom: 2px; font-weight: 500; }
+
+  /* SOCIAL */
+  .social-row { display: flex; gap: 8px; flex-wrap: wrap; padding: 1rem 2rem 1.5rem; }
+  .social-link {
+    display: flex; align-items: center; gap: 7px;
+    background: rgba(255,255,255,0.06); border: 0.5px solid var(--nf-border);
+    color: var(--nf-muted); padding: 7px 14px; border-radius: 6px;
+    font-size: 12px; text-decoration: none; transition: all 0.2s; cursor: pointer;
+  }
+  .social-link:hover { background: rgba(229,9,20,0.1); border-color: rgba(229,9,20,0.3); color: #ff6b6b; }
+
+  /* FOOTER */
+  .footer {
+    text-align: center; padding: 1.5rem;
+    border-top: 0.5px solid var(--nf-border);
+    color: var(--nf-muted); font-size: 12px;
+  }
+  .footer span { color: var(--nf-red); }
+
+  /* CHATBOT */
+  .chat-fab {
+    position: fixed; bottom: 24px; right: 24px; z-index: 200;
+    width: 52px; height: 52px; border-radius: 50%;
+    background: var(--nf-red); border: none; cursor: pointer;
+    display: flex; align-items: center; justify-content: center;
+    box-shadow: 0 4px 20px rgba(229,9,20,0.5);
+    font-size: 20px; color: #fff; transition: transform 0.2s;
+  }
+  .chat-fab:hover { transform: scale(1.08); }
+  .chat-panel {
+    position: fixed; bottom: 88px; right: 24px; z-index: 200;
+    width: 340px; height: 480px;
+    background: #0f0f1a; border: 0.5px solid rgba(229,9,20,0.3);
+    border-radius: 12px; display: flex; flex-direction: column;
+    overflow: hidden; box-shadow: 0 8px 40px rgba(0,0,0,0.7);
+    transition: opacity 0.2s, transform 0.2s;
+  }
+  .chat-panel.hidden { opacity: 0; pointer-events: none; transform: translateY(12px) scale(0.97); }
+  .chat-header {
+    padding: 12px 14px; background: rgba(229,9,20,0.12);
+    border-bottom: 0.5px solid rgba(229,9,20,0.2);
+    display: flex; align-items: center; justify-content: space-between;
+  }
+  .chat-header-info { display: flex; align-items: center; gap: 8px; }
+  .chat-avatar {
+    width: 30px; height: 30px; border-radius: 50%;
+    background: var(--nf-red); display: flex; align-items: center;
+    justify-content: center; font-size: 12px; font-weight: 700; color: #fff;
+  }
+  .chat-header-name { font-size: 13px; font-weight: 600; color: #fff; }
+  .chat-header-status { font-size: 11px; color: #4ade80; display: flex; align-items: center; gap: 4px; }
+  .status-dot { width: 6px; height: 6px; border-radius: 50%; background: #4ade80; }
+  .chat-close { background: none; border: none; color: var(--nf-muted); cursor: pointer; font-size: 16px; }
+  .chat-messages { 
+    flex: 1; overflow-y: auto; padding: 12px;
+    display: flex; flex-direction: column; gap: 8px;
+  }
+  .chat-messages::-webkit-scrollbar { width: 3px; }
+  .chat-messages::-webkit-scrollbar-thumb { background: rgba(229,9,20,0.4); border-radius: 2px; }
+  .msg { max-width: 85%; padding: 9px 12px; border-radius: 10px; font-size: 12px; line-height: 1.5; }
+  .msg.bot { 
+    background: rgba(255,255,255,0.07); color: var(--nf-text);
+    align-self: flex-start; border-bottom-left-radius: 3px;
+    border: 0.5px solid var(--nf-border);
+  }
+  .msg.user { 
+    background: var(--nf-red); color: #fff;
+    align-self: flex-end; border-bottom-right-radius: 3px;
+  }
+  .msg.thinking {
+    background: rgba(255,255,255,0.05); color: var(--nf-muted);
+    align-self: flex-start; font-style: italic;
+    border: 0.5px solid var(--nf-border);
+  }
+  .chat-input-row {
+    padding: 10px; border-top: 0.5px solid var(--nf-border);
+    display: flex; gap: 8px; align-items: center;
+  }
+  .chat-input {
+    flex: 1; background: rgba(255,255,255,0.07);
+    border: 0.5px solid var(--nf-border); border-radius: 6px;
+    color: #fff; font-size: 12px; padding: 8px 10px;
+    outline: none; font-family: var(--font);
+  }
+  .chat-input::placeholder { color: rgba(255,255,255,0.3); }
+  .chat-input:focus { border-color: rgba(229,9,20,0.5); }
+  .chat-send {
+    background: var(--nf-red); border: none; color: #fff;
+    width: 32px; height: 32px; border-radius: 6px; cursor: pointer;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 14px; flex-shrink: 0; transition: opacity 0.2s;
+  }
+  .chat-send:hover { opacity: 0.85; }
+  .quick-chips { display: flex; gap: 6px; padding: 0 12px 8px; flex-wrap: wrap; }
+  .chip {
+    font-size: 10px; padding: 4px 10px; border-radius: 100px;
+    background: rgba(229,9,20,0.1); border: 0.5px solid rgba(229,9,20,0.3);
+    color: #ff6b6b; cursor: pointer; transition: background 0.2s; white-space: nowrap;
+  }
+  .chip:hover { background: rgba(229,9,20,0.2); }
+</style>
+
+<div class="portfolio">
+  <!-- NAV -->
+  <nav class="nav">
+    <div class="nav-logo">YK</div>
+    <div class="nav-links">
+      <a class="active" onclick="scrollTo(0,0)">Home</a>
+      <a onclick="document.getElementById('skills').scrollIntoView({behavior:'smooth'})">Skills</a>
+      <a onclick="document.getElementById('projects').scrollIntoView({behavior:'smooth'})">Projects</a>
+      <a onclick="document.getElementById('experience').scrollIntoView({behavior:'smooth'})">Experience</a>
+      <a onclick="document.getElementById('contact').scrollIntoView({behavior:'smooth'})">Contact</a>
+    </div>
+    <button class="chat-btn" onclick="toggleChat()">&#128172; Ask AI</button>
+  </nav>
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="hero-bg"></div>
+    <div class="hero-grid"></div>
+    <div class="hero-content">
+      <div class="hero-tag">&#9679; Available for Opportunities</div>
+      <h1 class="hero-name">Yash Kurane</h1>
+      <div class="hero-title">Full Stack Developer &amp; ML Engineer</div>
+      <p class="hero-desc">B.Tech CSE student at KIT College of Engineering, Kolhapur. Building responsive web apps and ML-powered systems. Passionate about clean code, intelligent systems, and digital presence.</p>
+      <div class="hero-actions">
+        <button class="btn-primary" onclick="document.getElementById('projects').scrollIntoView({behavior:'smooth'})">&#9654; View Projects</button>
+        <button class="btn-secondary" onclick="document.getElementById('contact').scrollIntoView({behavior:'smooth'})">Contact Me</button>
+      </div>
+      <div class="hero-stats">
+        <div class="stat-item"><div class="stat-num">100+</div><div class="stat-label">Problems solved</div></div>
+        <div class="stat-item"><div class="stat-num">3+</div><div class="stat-label">Projects built</div></div>
+        <div class="stat-item"><div class="stat-num">2</div><div class="stat-label">Internships</div></div>
+        <div class="stat-item"><div class="stat-num">8.0</div><div class="stat-label">CGPA</div></div>
+      </div>
+    </div>
+    <div class="hero-badge">
+      <div class="avatar-ring">YK</div>
+    </div>
+  </section>
+
+  <!-- SKILLS -->
+  <section class="section" id="skills">
+    <div class="section-header">
+      <div class="section-label">Technical Skills</div>
+      <div class="section-bar"></div>
+    </div>
+    <div style="margin-bottom:10px;">
+      <div style="font-size:11px;color:var(--nf-muted);margin-bottom:6px;letter-spacing:0.3px;text-transform:uppercase;">Languages</div>
+      <div class="skills-grid">
+        <span class="skill-pill pill-lang">C</span>
+        <span class="skill-pill pill-lang">C++</span>
+        <span class="skill-pill pill-lang">Java</span>
+        <span class="skill-pill pill-lang">JavaScript</span>
+        <span class="skill-pill pill-lang">Python</span>
+      </div>
+    </div>
+    <div style="margin-bottom:10px;margin-top:12px;">
+      <div style="font-size:11px;color:var(--nf-muted);margin-bottom:6px;letter-spacing:0.3px;text-transform:uppercase;">Frameworks &amp; Technologies</div>
+      <div class="skills-grid">
+        <span class="skill-pill pill-tech">React.js</span>
+        <span class="skill-pill pill-tech">HTML/CSS</span>
+        <span class="skill-pill pill-tech">Bootstrap</span>
+        <span class="skill-pill pill-tech">PHP</span>
+        <span class="skill-pill pill-tech">Flask</span>
+        <span class="skill-pill pill-tech">Firebase</span>
+      </div>
+    </div>
+    <div style="margin-top:12px;">
+      <div style="font-size:11px;color:var(--nf-muted);margin-bottom:6px;letter-spacing:0.3px;text-transform:uppercase;">Tools &amp; Concepts</div>
+      <div class="skills-grid">
+        <span class="skill-pill pill-tool">Git</span>
+        <span class="skill-pill pill-tool">GitHub</span>
+        <span class="skill-pill pill-tool">Docker</span>
+        <span class="skill-pill pill-other">DSA</span>
+        <span class="skill-pill pill-other">MySQL</span>
+        <span class="skill-pill pill-other">scikit-learn</span>
+        <span class="skill-pill pill-other">Machine Learning</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- PROJECTS -->
+  <section class="section" id="projects">
+    <div class="section-header">
+      <div class="section-label">Featured Projects</div>
+      <div class="section-bar"></div>
+      <div class="section-count">3 titles</div>
+    </div>
+    <div class="cards-row">
+      <div class="project-card">
+        <div class="card-thumb thumb-1">
+          <span style="font-size:42px;">&#127869;</span>
+          <span class="card-badge">LIVE</span>
+        </div>
+        <div class="card-body">
+          <div class="card-title">Tejas Foods &amp; Products</div>
+          <div class="card-desc">Responsive business website boosting digital presence. Product portfolio, company profile, and brand engagement.</div>
+          <div class="card-tags">
+            <span class="card-tag">HTML</span>
+            <span class="card-tag">CSS</span>
+            <span class="card-tag">JavaScript</span>
+            <span class="card-tag">Deployed</span>
+          </div>
+        </div>
+      </div>
+      <div class="project-card">
+        <div class="card-thumb thumb-2">
+          <span style="font-size:42px;">&#128737;</span>
+          <span class="card-badge">ML</span>
+        </div>
+        <div class="card-body">
+          <div class="card-title">Threat Detection System</div>
+          <div class="card-desc">ML ensemble model detecting malicious network packets. Secure login, CSV upload, real-time threat prediction dashboard.</div>
+          <div class="card-tags">
+            <span class="card-tag">Python</span>
+            <span class="card-tag">Flask</span>
+            <span class="card-tag">ML</span>
+            <span class="card-tag">Security</span>
+          </div>
+        </div>
+      </div>
+      <div class="project-card">
+        <div class="card-thumb thumb-3">
+          <span style="font-size:42px;">&#128247;</span>
+          <span class="card-badge">AI</span>
+        </div>
+        <div class="card-body">
+          <div class="card-title">Image Classification KNN</div>
+          <div class="card-desc">KNN algorithm from scratch for image classification. Evaluated with accuracy, precision &amp; recall metrics using scikit-learn.</div>
+          <div class="card-tags">
+            <span class="card-tag">Python</span>
+            <span class="card-tag">scikit-learn</span>
+            <span class="card-tag">KNN</span>
+            <span class="card-tag">CV</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- EXPERIENCE -->
+  <section class="section" id="experience">
+    <div class="section-header">
+      <div class="section-label">Experience &amp; Education</div>
+      <div class="section-bar"></div>
+    </div>
+    <div class="timeline">
+      <div class="timeline-item">
+        <div class="timeline-dot dot-web">&#127760;</div>
+        <div class="timeline-info">
+          <div class="timeline-role">Web Developer Intern</div>
+          <div class="timeline-company">Revolution IT Solutions</div>
+          <span class="timeline-period">May 2023 – Sept 2023</span>
+          <div class="timeline-desc">Built a responsive Gram Panchayat website with HTML, CSS, Bootstrap, JavaScript, and PHP, enabling online government schemes browsing.</div>
+        </div>
+      </div>
+      <div class="timeline-item">
+        <div class="timeline-dot dot-intern">&#128187;</div>
+        <div class="timeline-info">
+          <div class="timeline-role">Python Intern / Trainee</div>
+          <div class="timeline-company">Bit's Technology, Kolhapur</div>
+          <span class="timeline-period">May 2022 – Aug 2022</span>
+          <div class="timeline-desc">Gained hands-on experience in Python programming with database connectivity. Focused on CRUD operations and database integration.</div>
+        </div>
+      </div>
+      <div class="timeline-item">
+        <div class="timeline-dot dot-edu">&#127979;</div>
+        <div class="timeline-info">
+          <div class="timeline-role">B.Tech — Computer Science &amp; Engineering</div>
+          <div class="timeline-company">KIT College of Engineering, Kolhapur</div>
+          <span class="timeline-period">2023 – 2026 · CGPA 8/10</span>
+          <div class="timeline-desc">Currently pursuing B.Tech in CSE. ACSES Committee Member (Documentation) 2025.</div>
+        </div>
+      </div>
+      <div class="timeline-item">
+        <div class="timeline-dot dot-edu">&#127979;</div>
+        <div class="timeline-info">
+          <div class="timeline-role">Diploma — Computer Engineering</div>
+          <div class="timeline-company">Ashokrao Mane Polytechnic, Vathar</div>
+          <span class="timeline-period">2020 – 2023 · 85.40%</span>
+          <div class="timeline-desc">Diploma in Computer Engineering with strong academic performance.</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ACHIEVEMENTS -->
+  <section class="section">
+    <div class="section-header">
+      <div class="section-label">Achievements</div>
+      <div class="section-bar"></div>
+    </div>
+    <div class="achieve-grid">
+      <div class="achieve-card">
+        <div class="achieve-icon">&#127942;</div>
+        <div class="achieve-text"><strong>Paper Presentation</strong>New Polytechnic — 2022</div>
+      </div>
+      <div class="achieve-card">
+        <div class="achieve-icon">&#129351;</div>
+        <div class="achieve-text"><strong>100+ Problems Solved</strong>LeetCode &amp; HackerRank</div>
+      </div>
+      <div class="achieve-card">
+        <div class="achieve-icon">&#129309;</div>
+        <div class="achieve-text"><strong>ACSES Committee</strong>Documentation Member, KITCoEK 2025</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section class="section" id="contact">
+    <div class="section-header">
+      <div class="section-label">Connect with Me</div>
+      <div class="section-bar"></div>
+    </div>
+    <div class="social-row">
+      <a class="social-link" href="mailto:yashkurane83@gmail.com">&#9993; yashkurane83@gmail.com</a>
+      <a class="social-link">&#128222; +91 9322327897</a>
+      <a class="social-link" href="https://linkedin.com" target="_blank">&#128100; LinkedIn</a>
+      <a class="social-link" href="https://github.com" target="_blank">&#128736; GitHub</a>
+      <a class="social-link" href="https://leetcode.com" target="_blank">&#128187; LeetCode</a>
+      <a class="social-link" href="https://hackerrank.com" target="_blank">&#128296; HackerRank</a>
+    </div>
+  </section>
+
+  <footer class="footer">
+    Built with <span>&#10084;</span> by Yash Kurane · B.Tech CSE · KIT College of Engineering, Kolhapur
+  </footer>
+</div>
+
+<!-- CHATBOT FAB -->
+<button class="chat-fab" onclick="toggleChat()" id="chatFab">&#128172;</button>
+
+<!-- CHAT PANEL -->
+<div class="chat-panel hidden" id="chatPanel">
+  <div class="chat-header">
+    <div class="chat-header-info">
+      <div class="chat-avatar">YK</div>
+      <div>
+        <div class="chat-header-name">Yash's AI Assistant</div>
+        <div class="chat-header-status"><div class="status-dot"></div> Online</div>
+      </div>
+    </div>
+    <button class="chat-close" onclick="toggleChat()">&#10005;</button>
+  </div>
+  <div class="chat-messages" id="chatMessages">
+    <div class="msg bot">Hey! I'm Yash's AI assistant. Ask me anything about Yash — his skills, projects, experience, or anything else!</div>
+  </div>
+  <div class="quick-chips" id="quickChips">
+    <span class="chip" onclick="askChip('What are Yash\\'s top skills?')">Top skills</span>
+    <span class="chip" onclick="askChip('Tell me about Yash\\'s projects')">Projects</span>
+    <span class="chip" onclick="askChip('What is Yash\\'s experience?')">Experience</span>
+    <span class="chip" onclick="askChip('How to contact Yash?')">Contact</span>
+  </div>
+  <div class="chat-input-row">
+    <input class="chat-input" id="chatInput" placeholder="Ask about Yash..." onkeydown="if(event.key==='Enter')sendChat()" />
+    <button class="chat-send" onclick="sendChat()">&#10148;</button>
+  </div>
+</div>
+
+<script>
+const YASH_CONTEXT = `
+You are an AI assistant for Yash Kurane's portfolio website.
+
+ABOUT YASH:
+- Name: Yash Kurane
+- Email: yashkurane83@gmail.com
+- Phone: +91 9322327897
+- Currently pursuing B.Tech in Computer Science & Engineering at Kolhapur Institute of Technology College of Engineering (KITCoEK), Kolhapur, Maharashtra (2023-2026), CGPA: 8/10
+- Previously completed Diploma in Computer Engineering from Ashokrao Mane Polytechnic, Vathar (2020-2023), 85.40%
+
+EXPERIENCE:
+1. Web Developer Intern at Revolution IT Solutions (May 2023 – Sept 2023): Developed a responsive gram panchayat website using HTML, CSS, Bootstrap, JavaScript, and PHP for online government schemes browsing.
+2. Python Intern at Bit's Technology, Kolhapur (May 2022 – Aug 2022): Hands-on Python programming with database connectivity, CRUD operations.
+
+PROJECTS:
+1. Tejas Foods & Products — Responsive business website using HTML, CSS, JavaScript. Deployed live for brand presence and customer engagement.
+2. Threat Detection using ML — Web-based system detecting malicious network packets with ML ensemble model. Flask backend, CSV upload, real-time prediction dashboard.
+3. Image Classification using KNN — ML model classifying images using K-Nearest Neighbors algorithm implemented with scikit-learn. Evaluated with accuracy, precision, recall metrics.
+
+TECHNICAL SKILLS:
+- Languages: C, C++, Java, JavaScript, Python
+- Frameworks/Technologies: HTML, CSS, Bootstrap, PHP, React.js, Firebase, Flask
+- Other: DSA, OS, DBMS, MySQL, scikit-learn, Machine Learning, Problem Solving
+- Tools: Git, GitHub, Docker
+
+ACHIEVEMENTS:
+- Paper presentation at New Polytechnic 2022
+- Solved 100+ coding problems on LeetCode and HackerRank
+- ACSES Committee Member (Documentation), KITCoEK 2025
+
+SOCIAL/LINKS:
+- LinkedIn, GitHub, LeetCode, HackerRank profiles available
+
+If asked something NOT related to Yash, answer it helpfully using your general knowledge. Always be friendly, concise, and professional.
+`;
+
+let chatOpen = false;
+
+function toggleChat() {
+  chatOpen = !chatOpen;
+  const panel = document.getElementById('chatPanel');
+  const fab = document.getElementById('chatFab');
+  if (chatOpen) {
+    panel.classList.remove('hidden');
+    fab.innerHTML = '&#10005;';
+    document.getElementById('chatInput').focus();
+  } else {
+    panel.classList.add('hidden');
+    fab.innerHTML = '&#128172;';
+  }
+}
+
+function askChip(text) {
+  document.getElementById('chatInput').value = text;
+  document.getElementById('quickChips').style.display = 'none';
+  sendChat();
+}
+
+function addMsg(text, type) {
+  const msgs = document.getElementById('chatMessages');
+  const div = document.createElement('div');
+  div.className = 'msg ' + type;
+  div.textContent = text;
+  msgs.appendChild(div);
+  msgs.scrollTop = msgs.scrollHeight;
+  return div;
+}
+
+async function sendChat() {
+  const input = document.getElementById('chatInput');
+  const text = input.value.trim();
+  if (!text) return;
+  input.value = '';
+  document.getElementById('quickChips').style.display = 'none';
+  addMsg(text, 'user');
+  const thinking = addMsg('Thinking...', 'thinking');
+  try {
+    const res = await fetch('https://api.anthropic.com/v1/messages', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        model: 'claude-sonnet-4-20250514',
+        max_tokens: 1000,
+        system: YASH_CONTEXT,
+        messages: [{ role: 'user', content: text }]
+      })
+    });
+    const data = await res.json();
+    thinking.remove();
+    const reply = data.content && data.content[0] && data.content[0].text
+      ? data.content[0].text
+      : 'Sorry, I had trouble responding. Please try again!';
+    addMsg(reply, 'bot');
+  } catch(e) {
+    thinking.remove();
+    addMsg('Oops! Network error. Please try again.', 'bot');
+  }
+}
+</script>
